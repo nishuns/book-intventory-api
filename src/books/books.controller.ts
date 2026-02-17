@@ -1,7 +1,8 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseInterceptors } from '@nestjs/common';
 import { BooksService } from './books.service';
 import { CreateBookDto } from './dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto';
+import { ExcludeIsbnInterceptor } from '../common/interceptors/exclude-isbn.interceptor';
 
 @Controller('books')
 export class BooksController {
@@ -13,6 +14,7 @@ export class BooksController {
   }
 
   @Get()
+  @UseInterceptors(ExcludeIsbnInterceptor)
   findAll() {
     return this.booksService.findAll();
   }
